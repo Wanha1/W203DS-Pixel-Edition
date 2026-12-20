@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <overlay package="android.auto_generated_rro_product__" enabled="true" mutable="false" />
+  <overlay package="com.android.systemui.auto_generated_rro_product__" enabled="true" mutable="false" />
+  <overlay package="com.android.providers.settings.auto_generated_rro_product__" enabled="true" mutable="false" />
+  <overlay package="com.android.settings.auto_generated_rro_product__" enabled="true" mutable="false" />
+  <overlay package="com.mtg.gmsoverlay" enabled="true" mutable="false" />
+  <overlay package="com.mtg.gmssettingsprovideroverlay" enabled="true" mutable="false" />
+  <overlay package="org.w203ds.overlay.launcherthemerouting" enabled="true" mutable="false" />
+  <overlay package="org.w203ds.overlay.themedicons" enabled="true" mutable="false" />
+  <overlay package="com.android.internal.display.cutout.emulation.corner" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.display.cutout.emulation.double" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.display.cutout.emulation.hole" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.display.cutout.emulation.tall" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.display.cutout.emulation.waterfall" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.systemui.navbar.gestural" enabled="true" mutable="true" />
+  <overlay package="com.android.internal.systemui.navbar.gestural_extra_wide_back" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.systemui.navbar.gestural_narrow_back" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.systemui.navbar.gestural_wide_back" enabled="false" mutable="true" />
+  <overlay package="com.android.internal.systemui.navbar.threebutton" enabled="false" mutable="true" />
+  <overlay package="com.android.theme.font.notoserifsource" enabled="false" mutable="true" />
+</config>

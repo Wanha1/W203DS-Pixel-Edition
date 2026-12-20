@@ -1,0 +1,4 @@
+# V2.5 host-only DSU timing candidate. No charger or normal boot action.
+# The real vendor Boot HAL starts before queued early-fs actions.
+on late-init && property:ro.gsid.image_running=1
+    start vendor.sprd.boot-hal-1-2

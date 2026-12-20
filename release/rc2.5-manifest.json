@@ -1,0 +1,33 @@
+{
+  "release": "RC2.5",
+  "built_at": "2026-12-17T19:45:42+08:00",
+  "device": "ZTE W203DS / P720P01 / UMS9620",
+  "android": 13,
+  "slot": "a",
+  "scope": "historical single-device references; proprietary images not redistributed",
+  "super_bytes": 6677331968,
+  "group_max_bytes": 6673137664,
+  "metadata_size": 65536,
+  "metadata_slots": 3,
+  "avb_flags": 0,
+  "images": [
+    {
+      "file": "super.sparse.img",
+      "partition": "super",
+      "bytes": 2754479368,
+      "sha256": "97905e804f24a6d1703e2a0e6f12e0af764fd8987eaa89a799703bfb3886dc03"
+    },
+    {
+      "file": "vbmeta_system.img",
+      "partition": "vbmeta_system_a",
+      "bytes": 3008,
+      "sha256": "f0e57d46991d2ea8b530cc79c9fb03b0c9b88009b3313596aa0780894bb03c08"
+    },
+    {
+      "file": "vbmeta_product.img",
+      "partition": "vbmeta_product_a",
+      "bytes": 2432,
+      "sha256": "b670591db77a4910aa316a5825373f42ed4ee90f7967a658aaecc5eaf4dfe605"
+    }
+  ]
+}

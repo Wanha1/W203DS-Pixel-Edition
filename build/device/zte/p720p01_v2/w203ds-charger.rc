@@ -1,0 +1,9 @@
+# Offline candidate; not staged into V2.2 and not approved for device use.
+# Stock charge.rc queues charger-apexd then charger-fs only in charger mode.
+# Queue a distinct event so all actions for charger-fs finish first.
+on charger-fs
+    trigger w203ds-charger-ui
+
+# Fail closed if mode or readiness differs from the reviewed stock flow.
+on w203ds-charger-ui && property:ro.bootmode=charger && property:apexd.status=activated && property:vendor.all.modules.ready=1
+    start vendor.charger

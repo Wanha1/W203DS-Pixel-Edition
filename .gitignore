@@ -1,0 +1,23 @@
+# Device-bound / proprietary inputs and generated outputs
+*.img
+*.bin
+*.pem
+*.key
+*.p12
+*.jks
+*.apk
+*.zip
+*.7z
+*.log
+*.sparse
+*.tgz
+*.tar
+*.gz
+stock/
+private/
+inputs/
+work/
+out/
+output/
+__pycache__/
+.env
