@@ -4,7 +4,7 @@
 
 ## 1. 设计：只改必要部分
 
-原机使用 Android 13 AOSP，产品树为 `device/zte/p720p01` 与 `device/zte/p720p01_v2`，构建产品 `p720p01_a13_v2-user`。保持原厂 U-Boot、内核、vendor_boot、dtbo、校准数据及原厂 vendor/odm/vendor_dlkm。参考 [动态分区](https://source.android.com/docs/core/ota/dynamic_partitions/implement)、[fastbootd](https://source.android.com/docs/core/architecture/bootloader/fastbootd) 和 [AVB](https://android.googlesource.com/platform/external/avb/)。
+原机使用 Android 13 AOSP，产品树为 `device/zte/p720p01` 与 `device/zte/p720p01_v2`，构建产品 `p720p01_a13_v2-user`。保持当前已解锁的 SPL/U-Boot 启动环境（不恢复、重写或重新锁定）、原厂内核、vendor_boot、dtbo、校准数据及原厂 vendor/odm/vendor_dlkm。参考 [动态分区](https://source.android.com/docs/core/ota/dynamic_partitions/implement)、[fastbootd](https://source.android.com/docs/core/architecture/bootloader/fastbootd) 和 [AVB](https://android.googlesource.com/platform/external/avb/)。
 
 RC1 的重建与安全兼容不完整导致启动循环。RC2.5 选择了最小变更路线：保持原厂顶层 vbmeta_a、boot_a（安装阶段无 Magisk）、vbmeta_vendor_a、vbmeta_odm_a、vbmeta_system_ext_a；构建新的 system_a、system_ext_a、product_a 与相应校验链；仅写入以下三项：
 
@@ -14,7 +14,7 @@ RC1 的重建与安全兼容不完整导致启动循环。RC2.5 选择了最小�
 | vbmeta_system_a | vbmeta_system.img |
 | vbmeta_product_a | vbmeta_product.img |
 
-原厂 super 为 6,677,331,968 bytes；历史动态分区组上限 6,673,137,664，metadata size 65536，metadata slots 3。原机活跃 A 组；B 逻辑分区大小为零。**不重分区、不改 GPT、不要切换 B 槽试运气。** 这些数值仅适用于已核实同版分区表。AVB flags=0 保持 dm-verity；解锁状态仍为 orange，不等同原厂锁定安全等级。
+原厂 super 为 6,677,331,968 bytes；历史动态分区组上限 6,673,137,664，metadata size 65536，metadata slots 3。原机活跃 A 组；B 逻辑分区大小为零。这不等同十月解锁载体只能写 A：十月底层载体与十二月 ROM 动态分区安装是不同工作。**不重分区、不改 GPT、不要切换 B 槽试运气。** 这些数值仅适用于已核实同版分区表。AVB flags=0 保持 dm-verity；解锁状态仍为 orange，不等同原厂锁定安全等级。
 
 ## 2. 自备输入与构建
 

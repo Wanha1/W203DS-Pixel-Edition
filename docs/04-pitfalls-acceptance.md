@@ -3,7 +3,7 @@
 ## 开发时间线
 | 时间 | 实际发现或结论 |
 |---|---|
-| 2026-10-27~31 | 解锁及原厂备份；Android 15 GSI/DSU 启动卡 Logo；曾见 HASH_MISMATCH，恢复原厂 super 并验证分区，原厂 Root/Google Play 路线成功。具体解锁命令仍待历史证据补全。 |
+| 2026-10-27~31 | 10-27 首次临时解锁后恢复 stock SPL/U-Boot 又回锁；改用 W203DS 专用持久 carrier 并确认 A/B 读回与 unlocked/orange，原厂备份；Android 15 GSI/DSU 启动卡 Logo；曾见 HASH_MISMATCH，恢复原厂 super 并验证分区，原厂 Root/Google Play 路线成功。解锁过程的历史证据已补充；完整命令与可复用 carrier 构建仍未核实。 |
 | 2026-12-12~15 | Android 13 DSU V3.1 首次到桌面但触控对角反向，V3.3 修横屏仍有竖屏/触摸板问题，V3.5 完成四向旋转和主要硬件验收；Pixel Tablet 风格适配继续。 |
 | 2026-12-16 | RC1 永久刷入后启动循环、Recovery 清除数据无效；不要把 AVB OK 当作内核成功启动。子链、内核预期和安全兼容综合复核，不能把单个属性缺失臆断为唯一根因。 |
 | 2026-12-16~17 | Windows 内置 AutoD 端口重枚举救砖，七项逐项全量回读匹配并恢复原厂。 |

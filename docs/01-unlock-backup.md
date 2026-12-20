@@ -34,7 +34,21 @@ Get-FileHash -Algorithm SHA256 .\stock\boot_a.bin
 
 ## 3. Bootloader 解锁
 
-2026 年 10 月原机已实现解锁；12 月恢复原厂后读到 flash.locked=0、vbmeta.device_state=unlocked、verifiedbootstate=orange；这说明解锁真实存在，但现有公开整理记录不足以逐条确认当时的具体解锁命令/令牌流程。**因此不宣称以下 Android 标准命令已在所有 W203DS 上验证。** 若原机已经解锁，不重复解锁。
+2026 年 10 月 27 日原机已实现持久解锁；历史会话回查补全了两次尝试：
+
+| 时间（UTC+8） | 操作与验证 |
+|---|---|
+| 10-27 19:19 | 以本机生成的 spl-unlock.bin 进入临时解锁环境、写入解锁标记；随后恢复 stock SPL/U-Boot 并触发清除数据。 |
+| 10-27 19:42 | 实机仍为 flash.locked=1 / green，第一次尝试失败。仅写标记再恢复 stock 引导并不等于持久解锁。 |
+| 10-27 19:48 | 原机逆向分析确认 W203DS U-Boot 锁状态分支与 W202DS 不同。 |
+| 10-27 21:00 | 会话记录称本机生成的持久 U-Boot carrier（uboot-magic-W203DS.bin 与 uboot_a-magic64-unlock.bin）哈希一致，写入 A/B 槽并读回匹配，随后设备进入 Recovery。 |
+| 10-28 | 设备显示 INFO: LOCK FLAG IS : UNLOCK!!!；另有 FDL1/FDL2、eMMC、分区表与 A 槽识别记录。 |
+| 10-30 | 原厂系统 ADB 属性确认 flash.locked=0、vbmeta.device_state=unlocked、verifiedbootstate=orange、_a。 |
+| 12-17 | 救砖后同样确认 unlocked/orange；说明解锁仍然保留。 |
+
+这是一份历史会话中已记录操作与结果的还原，尚未找到 10-27 的原始完整命令日志、分区级镜像来源和可重建 carrier 源码，不能把未经独立验证的偏移、二进制、其他型号专用操作发布成一键解锁工具。不要把另一款设备的 U-Boot 偏移套用到 W203DS，也不要在仍锁定的设备上直接执行本文永久安装。若已经解锁，不重复解锁。
+
+**下面的 AOSP 标准解锁接口只是安全的条件式核查路线，不是对 10-27 本机厂商专用持久解锁步骤的替代，也未证实 W203DS 支持。**
 
 先在设置打开 OEM 解锁（如果厂商提供），备份所有个人数据。根据 [AOSP 解锁文档](https://source.android.com/docs/core/architecture/bootloader/locking_unlocking) 的标准接口，进入 bootloader 后只读核对：
 ```powershell
