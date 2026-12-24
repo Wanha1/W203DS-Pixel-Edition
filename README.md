@@ -69,6 +69,35 @@
 
 ---
 
+## 未解锁 Bootloader 怎么办？（解锁项目参考与豆包食用方法）
+
+本一键包**不含解 BL 工具或魔改 U-Boot 镜像**。如果你还没解锁，可以借助以下开源参考项目配合 **豆包**（或任意 AI 助手）一步步操作，**每做一步先截图/贴输出让它核对，千万不要盲敲命令**：
+
+### 参考项目
+- **[TomKing062/CVE-2022-38694_unlock_bootloader](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader)**：展锐全系（含 `ums9620` / T770 / T760 / T820）底层刷写（`spd_dump`）与解锁主项目。
+- **[CVE-2022-38694 Issue #337（W202DS 实录）](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader/issues/337)**：同平台兄弟机 ZTE W202DS 的完整 SPL 法解锁步骤与日志（**仅供参考流程，勿直接照搬文件到 W203DS**）。
+- **[TheGammaSqueeze/UnisocBypass](https://github.com/TheGammaSqueeze/UnisocBypass)**：已熔断 `UMS9620` 上保留原厂签名并持久化解锁的 `magic64` U-Boot 打包思路（**内置偏移是 T820 的，严禁直接套用 W203DS**）。
+
+### 豆包食用方法（直接复制下面这段发给豆包）
+```text
+我有一台中兴平板 W203DS（紫光展锐 T770 / UMS9620，原厂系统 P720P01），现在想给它解锁 Bootloader，然后刷入 W203DS Pixel Edition Android 14。
+我是完全的小白，电脑是 Windows。请你一次只教我一步，等我把命令行输出或截图发给你确认没问题，再教下一步。
+
+参考资料：
+1. 展锐解锁主项目：https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader
+2. 同平台 W202DS 实录（仅作流程参考，不要照搬镜像）：https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader/issues/337
+3. UMS9620 magic64 保签名补丁思路（不要直接用里面的 T820 偏移）：https://github.com/TheGammaSqueeze/UnisocBypass
+4. 本机注意事项：W203DS 的 U-Boot 锁分支与 W202DS 不同，普通 spl-unlock.bin 恢复原厂 U-Boot 后会失效；动手前必须先帮我备份原厂 uboot / boot / vendor_boot / dtbo / vbmeta / super。
+
+先从「如何打开 USB 调试、核对我的原厂版本号，以及确认当前是不是已经解锁」开始教我。
+```
+
+**使用提醒**：
+- 先用 `fastboot getvar unlocked` 或重启看是否有 `INFO: LOCK FLAG IS : UNLOCK!!!` / 橙色警告，确认你确实还没解锁再折腾。
+- 解锁会**清空平板所有数据**，操作前务必备份重要文件；**绝对不要**把别人网盘里来路不明的 W202DS/T820 `uboot` 或 `spl` 直接刷进 W203DS。
+
+---
+
 ## 进阶文档与救砖指引
 
 1. [设备识别、解锁及原厂备份](docs/01-unlock-backup.md)
