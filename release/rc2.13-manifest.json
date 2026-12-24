@@ -1,0 +1,99 @@
+{
+  "name": "W203DS Pixel Edition Android 14 RC2.13-PRIVATE (AP2A.240905.003 + Pixel Tablet Experience Suite v3.0 + GrapheneOS Camera v95)",
+  "built_at": "2026-12-23T12:21:17+0800",
+  "elapsed_sec": 79.6,
+  "gms_package": "MindTheGapps-14.0.0-arm64-20250203_200051.zip",
+  "pixel_suite_source": "tangorpro-ap2a.240905.003-factory-f4e19247.zip (Pixel Tablet Experience Suite v3.0)",
+  "camera_package": "GrapheneOS Camera v95 (Camera-95.apk)",
+  "pixel_suite_meta": {
+    "system_ext_files": 3,
+    "product_files": 115,
+    "graphene_camera_sha256": "7fe4c474a1ce162f0d508191d359e77ec7d18fa435fd6976f65363343e3611ef"
+  },
+  "flash_targets": [
+    {
+      "partition": "super",
+      "file": "images/super.sparse.img",
+      "bytes": 2811828460,
+      "sha256": "e58d376aaa3db41e4d6dd7a82e805f209e27766186bbb27011d8e32910dee7ba"
+    },
+    {
+      "partition": "vbmeta_system_a",
+      "file": "images/vbmeta_system.img",
+      "bytes": 3008,
+      "sha256": "d3db05c5168c27b72bca2506167671933fc1a8662bbd5a3e94bd94aad2caeb65"
+    },
+    {
+      "partition": "vbmeta_product_a",
+      "file": "images/vbmeta_product.img",
+      "bytes": 2432,
+      "sha256": "5d606c2dd09f3f61c92360ab47c785e1cfe12089de623e087502fe11079f8762"
+    }
+  ],
+  "reference_stock_boot": {
+    "file": "reference/boot_stock_clean.img",
+    "bytes": 67108864,
+    "sha256": "ece92a3a41d665158ae7319e2900cde0f05fda968290b5f2882603055cf53d9a"
+  },
+  "super_partitions": {
+    "system_a": {
+      "bytes": 985661440,
+      "sha256": "2af32000bc6ec049c8a6bda79dfefef10993b6a6c259a6bc030bcfe39ab9ba19",
+      "stock_exact": false
+    },
+    "system_ext_a": {
+      "bytes": 155189248,
+      "sha256": "c145d3faf24f2c60c0ccf997f5a0cce53dc0ea16867f6ff79208721c32eaac26",
+      "stock_exact": false
+    },
+    "vendor_a": {
+      "bytes": 626663424,
+      "sha256": "cdf16e69e214e54ae3dc43d77dda2149a45f2d2d11e6ad228b465be993029b52",
+      "stock_exact": true
+    },
+    "product_a": {
+      "bytes": 864026624,
+      "sha256": "cdae8e52db66f1b71bbaaaaa964f3a2052652ec56a2f3fbdd19aef2b6b871e5a",
+      "stock_exact": false
+    },
+    "odm_a": {
+      "bytes": 311025664,
+      "sha256": "20bbe226e37fd90e872d0056c5798a77e6e877cde54914c1b354d32328b3dade",
+      "stock_exact": true
+    },
+    "vendor_dlkm_a": {
+      "bytes": 9277440,
+      "sha256": "ca42bd27d6882594da98dc95631f37ad6acbf1c1f8b58e0c586c0c519b8c581d",
+      "stock_exact": true
+    }
+  },
+  "super_usage": {
+    "total_bytes": 2951843840,
+    "group_max_bytes": 6673137664,
+    "usage_pct": 44.23
+  },
+  "gates": {
+    "lpdump_lpunpack_readback": true,
+    "avb_verify_all": true,
+    "secilc_100pct_stock_vendor_odm": true,
+    "checkvintf_100pct_stock_vendor_odm": true,
+    "rc213_content_gate": {
+      "required_system_ext_verified": 6,
+      "required_product_verified": 18,
+      "google_sans_fonts": 4,
+      "product_audio_ogg_files": 103,
+      "replace_marker_leaks": 0
+    },
+    "privapp_audit_system_ext": {
+      "checked": 13,
+      "warnings": []
+    },
+    "privapp_audit_product": {
+      "checked": 13,
+      "warnings": [
+        "RecorderPrebuilt.apk (com.google.android.apps.recorder) not listed in product/etc/permissions/*.xml",
+        "WeatherPixelPrebuilt.apk (com.google.android.apps.weather) not listed in product/etc/permissions/*.xml"
+      ]
+    }
+  }
+}
