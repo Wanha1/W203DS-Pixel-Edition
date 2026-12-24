@@ -2,7 +2,13 @@
 
 面向 **中兴 ZTE W203DS**（紫光展锐 T770 / UMS9620，6GB RAM，1920×1200 90Hz，原厂产品 `p720p01`）的非官方 **Android 14 Pixel Tablet 体验版**，提供**小白可直接使用的一键刷机包**、完整救砖路线与针对 T770 硬件深度调优的流畅配置。
 
-> **刷机前必读：** 本项目非中兴或 Google 官方产品，**仅适用于已解锁 Bootloader 的中兴 W203DS（`p720p01`）**，严禁刷入其他机型。刷机完成后**切勿重新锁定 Bootloader**。建议先按 [救砖文档](docs/03-rescue.md) 确认原厂恢复通道。
+> ### ⚠️ 刷机前劝退必读（极其重要！）
+> 1. **这是纯正原生安卓（AOSP + Pixel + Google 全家桶），不是国产定制系统！**
+>    - 本 ROM 以 **Google 服务（GMS / Play 商店）** 为核心，**没有**国产应用商店、国内云服务或本土化保姆套件。
+>    - **如果你不具备正常的国际互联网访问能力（自备可用网络环境），千万不要刷本 ROM！** 连不上 Google 生态，开机向导、Play 商店、软件安装与日常更新都会寸步难行，刷完基本等于半块砖。
+>    - 本包仅提供纯净空壳工具，**不提供、不内置任何网络订阅或节点配置**，网络环境请完全自理。
+> 2. **严格限制机型**：仅适用于**已解锁 Bootloader 的中兴 W203DS（`p720p01`）**，严禁刷入其他机型；刷机完成后**切勿重新锁定 Bootloader**。
+> 3. **先备后悔药**：刷机有清数据或变砖风险，动手前请先阅读 [Windows 展锐 AutoD 救砖文档](docs/03-rescue.md) 确认原厂恢复通道。
 
 ---
 
@@ -53,6 +59,14 @@
 
 ---
 
+## 关于 W201DS / W202DS / W205DS 等同平台兄弟机型
+
+- **严禁直接刷入本仓库 W203DS 的 `super.sparse.img` 或 `boot_magisk_31.1.img`！** 虽然同为 `ums9620 / P720P01`，但运营商底层 `vendor/odm` 与 AVB 校验不同，硬刷会卡重启。
+- **W210DS（逍遥 20）** 已更换展锐 T820 + Android 15，**彻底不通用，切勿尝试**。
+- **兄弟机型适配方式**：须先用各自型号的方法解锁并备份本机原厂分区，仅提取本包上层 `system_a / system_ext_a / product_a` 搭配本机原厂 `vendor_a / odm_a / vendor_dlkm_a` 重新打包 `super`（或通过 `fastbootd` 仅刷上层三分区，实验性）；开机后的 **第 2 步插件与流畅度优化脚本对 201 / 202 / 205 完全通用**。
+
+---
+
 ## 进阶文档与救砖指引
 
 1. [设备识别、解锁及原厂备份](docs/01-unlock-backup.md)
@@ -66,7 +80,7 @@
 
 ## English Summary
 
-Unofficial **Android 14 Pixel Tablet Edition (RC2.13)** for the **ZTE W203DS** (Unisoc T770 / UMS9620 / `p720p01`), featuring a beginner-friendly two-step Windows one-click flasher (`1_一键刷入系统ROM.bat` + `2_开机一键装插件与流畅优化.bat`), Pixel Tablet Experience Suite v3.0, GrapheneOS Camera v95, Breezy Weather Material You widget, and hardware-tuned 90Hz performance optimizations (reducing NexusLauncher jank from 33.83% to 3.71%). Only for bootloader-unlocked ZTE W203DS devices; do not relock the bootloader.
+Unofficial **Android 14 Pixel Tablet Edition (RC2.13)** for the **ZTE W203DS** (Unisoc T770 / UMS9620 / `p720p01`), featuring a beginner-friendly two-step Windows one-click flasher (`1_一键刷入系统ROM.bat` + `2_开机一键装插件与流畅优化.bat`), Pixel Tablet Experience Suite v3.0, GrapheneOS Camera v95, Breezy Weather Material You widget, and hardware-tuned 90Hz performance optimizations (reducing NexusLauncher jank from 33.83% to 3.71%). **Pure AOSP + Google GMS environment — requires working access to Google services.** Only for bootloader-unlocked ZTE W203DS devices; do not relock the bootloader.
 
 ## License
 
