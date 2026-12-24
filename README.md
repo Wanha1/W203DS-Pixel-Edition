@@ -7,7 +7,9 @@
 >    - 本 ROM 以 **Google 服务（GMS / Play 商店）** 为核心，**没有**国产应用商店、国内云服务或本土化保姆套件。
 >    - **如果你不具备正常的国际互联网访问能力（自备可用网络环境），千万不要刷本 ROM！** 连不上 Google 生态，开机向导、Play 商店、软件安装与日常更新都会寸步难行，刷完基本等于半块砖。
 >    - 本包仅提供纯净空壳工具，**不提供、不内置任何网络订阅或节点配置**，网络环境请完全自理。
-> 2. **严格限制机型**：仅适用于**已解锁 Bootloader 的中兴 W203DS（`p720p01`）**，严禁刷入其他机型；刷机完成后**切勿重新锁定 Bootloader**。
+> 2. **严格限制机型与解锁状态（本包不含解 BL 工具！）**：
+>    - 仅适用于**已解锁 Bootloader 的中兴 W203DS（`p720p01`）**，严禁刷入其他机型；刷机完成后**切勿重新锁定 Bootloader**。
+>    - **本一键包不包含 Bootloader 解锁工具或魔改 U-Boot 引导镜像**（未经跨机独立复现的底层引导镜像公开分发风险极高）。未解锁的新机请先自行完成解锁再使用本包；技术原理与上游参考：[TomKing062/CVE-2022-38694_unlock_bootloader](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader)（含同平台 W202DS 记录 [Issue #337](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader/issues/337)）及 [TheGammaSqueeze/UnisocBypass](https://github.com/TheGammaSqueeze/UnisocBypass)（UMS9620 `magic64` 保签名补丁思路，**切勿将 T820 偏移直接套用于 W203DS**）。
 > 3. **先备后悔药**：刷机有清数据或变砖风险，动手前请先阅读 [Windows 展锐 AutoD 救砖文档](docs/03-rescue.md) 确认原厂恢复通道。
 
 ---
